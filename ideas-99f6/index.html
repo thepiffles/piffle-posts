@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas: parked for later</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fbfafd;--fg:#1d1a24;--muted:#6a6474;--rule:#e6e2ec}
+@media (prefers-color-scheme:dark){:root{--bg:#17151c;--fg:#ece8f2;--muted:#a39cae;--rule:#302b39}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 "Newsreader",Georgia,serif;padding:36px 18px 64px}
+main{max-width:680px;margin:0 auto}
+.eyebrow{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-weight:500;font-size:34px;margin:6px 0 4px}h2{font-weight:500;font-size:23px;margin:40px 0 4px;border-top:2px solid var(--fg);padding-top:12px}
+.meta{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:14px;color:var(--muted);margin:0 0 12px}
+a{color:inherit}ul{padding-left:20px}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0}
+td,th{padding:5px 6px;text-align:right;border-bottom:1px solid var(--rule)}th{font-weight:500;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}td:first-child,th:first-child{text-align:left}
+code{font-size:15px}
+</style></head><body><main>
+<div class="eyebrow">Piffle Posts · unlisted</div>
+<h1>Ideas, parked for later</h1>
+<p class="meta">Things tried for the posts and set aside. Not linked from the site.</p>
+
+<h2>Tier ledger with next-week odds</h2>
+<p class="meta">Parked 29 Nov 2026 · code on branch <code>idea/tier-ledger-odds</code> in piffle-posts-src</p>
+<p>Replace the post's "By tier" table with two matchups, Royal Bunny vs Greywolf and Royal Ducky vs Frontier: one square per member at the Conquest tier their rank earns, a Net column, each member's chance to climb or drop next week, and a short "On the edge" list of Royal members likely to drop, with the score that holds their tier. Set aside because it got too much to take in at once.</p>
+<ul>
+<li><a href="tier-odds.html">Snapshot: the post with the ledger</a> (22 Nov board): chevrons for a 25/50/75%+ chance to move, a simulated range per matchup, and the 40%+ "On the edge" list.</li>
+<li><a href="odds-ideas.html">Snapshot: four other ways to show the odds</a>: a table of likely movers, names in the tier rows, points in reach and at risk, and the matchup range drawn.</li>
+</ul>
+<p><b>What the backtest found</b> (<code>scripts/backtest-ledger.mjs</code> on the branch, 7 past weeks, all top-300 players):</p>
+<table><thead><tr><th>Method</th><th>Tier right</th><th>Predicted moves that happened</th><th>Guild total miss</th><th>Lean</th></tr></thead><tbody>
+<tr><td>Nobody moves</td><td>74%</td><td>—</td><td>70k</td><td>−7k</td></tr>
+<tr><td>Own rise + tier average, 50/50</td><td>72%</td><td>42%</td><td>63k</td><td>+17k</td></tr>
+<tr><td>Odds from the board's past growth</td><td>73%</td><td>47%</td><td>118k</td><td>−49k</td></tr>
+<tr><td>Odds from the guild's own past growth (used)</td><td>72%</td><td>44%</td><td>73k</td><td>+3k</td></tr>
+</tbody></table>
+<ul>
+<li>A player's rise one week says almost nothing about the next (correlation −0.14 to +0.12 every week), and over half of players flat one week grew the next.</li>
+<li>No method beats "nobody moves" at naming exact tiers, so per-member calls should be odds, not predictions.</li>
+<li>The watched guilds outgrow the board; odds built from the whole board undersold them by about 45k a guild, and the guild's own history fixes that.</li>
+<li>Cutoffs past #300 aren't on the pull: #350 and #500 were scaled from #300 by their ratio on the one board seen to #500 (15 Nov).</li>
+</ul>
+<p><b>If it comes back:</b> the "On the edge" list was the most useful part for coaching and could stand alone.</p>
+</main></body></html>

@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Next-week odds: other ways to show them</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fbfafd;--fg:#1d1a24;--muted:#6a6474;--faint:#9a94a5;--rule:#e6e2ec;--rb:#6a3fa8;--rd:#b98200;--gw:#7d7988;--fr:#2f6fb0;--up:#1e7f4a;--dn:#c0392b;--hold:#e6e2ec}
+@media (prefers-color-scheme:dark){:root{--bg:#17151c;--fg:#ece8f2;--muted:#a39cae;--faint:#7a7385;--rule:#302b39;--rb:#a47cf5;--rd:#f2c94c;--gw:#aaa6b4;--fr:#6aa8ec;--up:#6fcf97;--dn:#ef8a8a;--hold:#302b39}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 "Newsreader",Georgia,serif;padding:32px 18px 64px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-weight:500;font-size:30px;margin:0}h2{font-weight:500;font-size:22px;margin:36px 0 0;border-top:2px solid var(--fg);padding-top:10px}
+h3{font-weight:500;font-size:17px;margin:14px 0 4px}
+.why{color:var(--muted);font-size:15px;margin:0}
+.ui{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 6px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+.bar{display:flex;height:10px;width:140px;border-radius:2px;overflow:hidden;background:var(--hold)}.bar i{display:block}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px}.chip{border-radius:3px;padding:1px 6px;font-size:13px;border:1.5px solid}
+.tier{display:grid;grid-template-columns:56px 1fr 1fr;gap:6px 12px;align-items:start}
+.tier .t{font-style:italic}.tier>div{min-height:22px}
+svg text{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-size:12px;fill:var(--muted)}
+</style></head><body><main>
+<h1>Next-week odds: other ways to show them</h1>
+<p class="why">Same data as the post (22 Nov board), Royal Bunny vs Greywolf and Royal Ducky vs Frontier. Each idea could replace or sit under the tier squares.</p>
+
+<h2>A. On the bubble: a table of who's likely to move</h2>
+<p class="why">Only members with a 25%+ chance either way, likeliest first. The bar splits 100% into climb, hold and drop, and "at stake" is the points a move would win or cost.</p>
+<div id="a"></div>
+
+<h2>B. Names in the tier rows</h2>
+<p class="why">The tier ledger with names instead of squares, but only for members whose odds matter; everyone else is a count. Outline color is the guild, the arrow and % are the likelier move.</p>
+<div id="b"></div>
+
+<h2>C. Points in reach and at risk</h2>
+<p class="why">One line per guild: points it could gain from climbs (right) and lose to drops (left). The light bar is every move with a 10%+ chance, the solid bar the expected amount (each move × its chance).</p>
+<div id="c"></div>
+
+<h2>D. The range, drawn</h2>
+<p class="why">Where each matchup's lead lands in 4,000 simulated weeks: the band is the middle 80%, the tick the middle run, the dot this week's lead.</p>
+<div id="d"></div>
+</main><script>
+const L={"gw":"23 Nov","cuts":[2796.48,1595.62,1253.92,1087.49,839.27,534.2,355.8,262.45,193.98,137.37],"next":[2996.98,1715.28,1336.46,1166.17,943.16,633.42,408.29,302.9,223.87,158.54],"growth":[7.17,7.5,6.58,7.24,12.38,18.57,14.75,15.41,15.41,15.41,15.41],"matchups":[["RoyalBunny","Greywolf"],["RoyalDucky","Frontier"]],"guilds":[{"g":"RoyalBunny","size":30,"m":[["Haval",5,12329.03,10.28,0,0,500],["Macies",6,6460.44,2.1,0,0,500],["Qiro",9,3732.7,15.11,0,0,500],["Sossie04",10,2796.48,8.06,0,0.51,474.3],["3EaglE3",12,2585.58,5.9,0.23,0,461.7],["Empty",13,2555.34,6.47,0.21,0,460.3],["Matseefut",26,1699.23,8.82,0,0.25,437.7],["TaikaPappi",27,1617.31,4.51,0,0.46,427.2],["roll12",43,1295.83,17.78,0.05,0.38,382.8],["whhatever",48,1259.59,3.5,0.03,0.49,375.9],["MrJackie",52,1225.44,11.29,0.42,0.06,369],["Immaturity",62,1147.65,12.61,0.22,0.28,347.3],["Eunbi",63,1141.28,5.83,0.21,0.3,345.6],["piffles",64,1125.04,5.2,0.16,0.37,340.2],["Ettery",72,1065.75,6.13,0.59,0,337],["Lillis",85,1012.42,12.52,0.38,0.01,322.8],["Gabimaru",87,990.35,28.54,0.3,0.01,317.8],["Ruru",88,973.48,26.55,0.26,0.01,314.9],["Fius",91,904.53,0,0.1,0.19,296.2],["SurelyNotBot",94,884.8,18.81,0.08,0.28,290.8],["WindSpirit",96,869.83,10.54,0.07,0.35,286.4],["D3M0NBAN3",99,849.97,31.41,0.05,0.46,279.9],["Xaurest",104,801.52,8.71,0.52,0,278.7],["Jimpling",111,759.23,8.63,0.3,0,266.1],["CHOKO",112,752.65,4.93,0.26,0,264.4],["Loved",127,665.06,0,0.07,0,253.6],["AlanGor",133,641.43,12.18,0.05,0.01,252.3],["Futro",141,571.36,18.9,0.01,0.22,244.9],["cindae",148,541.17,20.22,0,0.46,238.7],["swings",152,526.55,9.7,0.3,0,232.6]],"pool":239},{"g":"Greywolf","size":30,"m":[["ShadowDash",16,2435.77,18.41,0.07,0,453.6],["Leetxz",18,2208.5,13.35,0.01,0,450.6],["ThePlug",29,1608.8,23.85,0,0.46,427.1],["Forhus",30,1595.62,5.66,0,0.49,425.4],["GioDoubleG",33,1507.64,16.52,0.19,0,409.5],["MrNekti",34,1500.16,15.32,0.18,0,409.1],["Ztiruam",35,1428.45,11.61,0.1,0.03,403.6],["KingsCross",39,1362.2,8.94,0.03,0.15,393.9],["Bitcoin",44,1295.7,2.38,0.02,0.36,383.1],["Croikz",45,1292.34,10.77,0.02,0.36,382.8],["Nagi",49,1257.36,3.13,0.01,0.49,374.8],["redname",56,1191.16,18.64,0.27,0.14,356.8],["Ivanek",59,1176.06,6.69,0.2,0.16,352.3],["Erotic",60,1160.77,4.03,0.18,0.23,347.7],["Blaexe",61,1155.63,5.42,0.17,0.25,346],["OnsJoke",67,1107.66,6.06,0.1,0.42,334.3],["Elven",68,1104.71,9.88,0.1,0.43,333.7],["ELTE",70,1087.49,3.19,0.07,0.49,329],["Eowinia",74,1050.15,11.8,0.55,0,332],["Patatzak",84,1012.72,16.27,0.35,0,319.1],["Dijsy",92,891.54,28.14,0.04,0.25,289.6],["Carthager",98,850.76,1.13,0.02,0.44,279],["Trungiebunie",102,817.98,7.53,0.63,0,283.1],["Aweora",119,691.55,1,0.06,0,253.2],["Mistletein",123,670.22,10.73,0.03,0,251.5],["ItzFreddy",130,658.41,19.15,0.03,0,251.3],["BramF",143,557.7,2.15,0,0.31,242.3],["Anastari",161,459.11,0,0.03,0,225.6],["Kimoxus",203,346.36,20.31,0.36,0,208.9],["racunii",207,339.59,3.56,0.28,0,207.1]],"pool":236},{"g":"RoyalDucky","size":30,"m":[["Jessu",57,1188.89,5.27,0.25,0.14,356],["Linhhh",71,1077.82,22.03,0.56,0,335.6],["SRNms",93,888.05,14.95,0.07,0.36,286.1],["Maroenoe",113,745.59,31.02,0.21,0,260.9],["Yewrgae",120,687.59,32.57,0.08,0,254.2],["TeeQLe",142,570.25,32.95,0.01,0.24,244.5],["Simlaren",154,517.69,18.22,0.21,0,230.2],["Nokom",157,472.98,5.47,0.07,0,226.7],["Fietstas010",162,458.39,7.54,0.04,0,226.1],["Thomas",163,454.02,27.49,0.04,0,226],["MSNico",174,428.41,17.82,0.02,0,225.5],["Shimto",180,405.6,39.87,0.01,0.03,224.5],["ImbaOne",182,402.36,36.22,0.01,0.05,224],["MrJonhWick",199,355.83,19.75,0,0.59,210.2],["Potzu",205,343.55,11.44,0.32,0,208],["Fuffty",206,342.25,18.49,0.29,0,207.2],["Reason",209,327.75,3.35,0.18,0,204.6],["Eric",210,327.05,14.27,0.18,0,204.5],["Esher",223,314.43,9.06,0.1,0,202.6],["Snulle",239,290.69,7.72,0.04,0.09,198.6],["Kividihan",243,284.86,0,0.03,0.17,196.5],["Boopie",245,280.04,9.95,0.03,0.24,194.7],["Chayumi",246,273.48,17.3,0.02,0.42,189.9],["kawwe",254,257.49,0,0.37,0,184.5],["Ariel",265,244.8,null,0.19,0,179.9],["torsmalors",274,237.29,3.48,0.14,0,178.5],["HaeJinDad",295,219.46,null,0.05,0.05,175],["Elydria",null,181.1,null,0.19,0,154.9],["Reapstor",null,168.5,null,0.09,0,152.2],["Astah",null,154.5,null,0.03,0.05,149.4]],"pool":201},{"g":"Frontier","size":30,"m":[["Sindran",55,1193.41,0,0.29,0.16,356.5],["Jeijnes",76,1040.43,23.52,0.45,0,327.1],["Maurice",78,1033.63,0,0.43,0,325.5],["BatsBak",106,794.09,19.42,0.43,0,272.6],["TrueLove",147,544.03,40.89,0,0.51,237.3],["Revamped",149,540,3.46,0,0.54,236.6],["oOAznGirlOo",156,485.87,30.14,0.1,0,227.6],["Nielles",176,423.85,9.85,0.01,0,225.2],["Lucky7jack",184,400.4,28.03,0,0.09,222.7],["Maverin",198,362.01,7.67,0,0.51,212.3],["Lancelot",200,355.8,7.81,0,0.57,210.8],["Laugernaut",202,347.53,0,0.37,0,209.4],["Nosferatu",217,318.66,39.26,0.15,0,203.7],["Bartii",220,316.13,38.68,0.12,0,202.9],["Jindu",224,313.81,19.76,0.11,0,202.7],["Berweerd",226,309.49,50.24,0.1,0,202.4],["MuadDibb",228,308.17,19.71,0.09,0,202.3],["bigbigBEN",236,295.59,40.22,0.05,0.09,199],["Breadhead",253,257.71,0,0.37,0,184.4],["EmrgncyCandy",276,235.18,19.84,0.13,0,178.2],["dongji",285,227.86,2.43,0.08,0,177.1],["Vuntic",null,212.2,null,0.03,0.16,171.6],["Aream",null,209.2,null,0.02,0.18,171],["PieFly",null,169.1,null,0.09,0,152.3],["Pooh",null,150.3,null,0.01,0.16,146.3],["Nimrod",null,143.6,null,0,0.37,140.8],["Joke043",null,140.8,null,0,0.48,137.9],["Zeriemu",null,106.3,null,0.01,0,125.3],["Serenae",null,100.7,null,0,0,125],["Boti",null,98.36,null,0,0,125]],"pool":155}],"sim":[{"a":"RoyalBunny","b":"Greywolf","ea":10399,"eb":10056,"lo":100,"mid":350,"hi":600,"pA":0.95,"pTie":0.01},{"a":"RoyalDucky","b":"Frontier","ea":6511,"eb":6112,"lo":250,"mid":400,"hi":550,"pA":1,"pTie":0}]};
+const PTS=[500,450,400,350,300,250,225,200,175,150],RK=[10,30,50,70,100,150,200,250,350,500],NT=10;
+const pts=i=>i<NT?PTS[i]:i===NT?125:0, tl=i=>i<NT?PTS[i]+"k":i===NT?"125k":"no score";
+const GCOL={RoyalBunny:"--rb",RoyalDucky:"--rd",Greywolf:"--gw",Frontier:"--fr"},GN={RoyalBunny:"Royal Bunny",RoyalDucky:"Royal Ducky",Greywolf:"Greywolf",Frontier:"Frontier"};
+const tierBy=(v,c,min)=>{const i=c.findIndex(x=>v>=x);return Math.max(min,i<0?NT:i)};
+const G=Object.fromEntries(L.guilds.map(g=>[g.g,g.m.map(([n,r,v,gr,up,dn,ex])=>{const now=r!=null?RK.findIndex(x=>r<=x):tierBy(v,L.cuts,8);return {n,r,v,up,dn,ex,now,g:g.g,upPts:now>0?pts(now-1)-pts(now):0,dnPts:pts(now)-pts(now+1)}})]));
+const pc=p=>Math.round(p*100)+"%", fM=k=>(k/1000).toFixed(2)+"M", fK=k=>(k>0?"+":k<0?"−":"")+Math.abs(Math.round(k))+"k";
+const $=id=>document.getElementById(id);
+// A
+$("a").innerHTML=L.sim.map(S=>{const rows=[...G[S.a],...G[S.b]].filter(p=>p.up>=.25||p.dn>=.25).sort((x,y)=>Math.max(y.up,y.dn)-Math.max(x.up,x.dn));
+ return `<h3>${GN[S.a]} vs ${GN[S.b]}</h3><table class="ui"><thead><tr><th>Member</th><th>Now</th><th style="text-align:left">Climb · hold · drop</th><th>Likelier</th><th>At stake</th></tr></thead><tbody>`+rows.map(p=>{const up=p.up>=p.dn;
+ return `<tr><td><span class="dot" style="background:var(${GCOL[p.g]})"></span>${p.n}</td><td class="mut">${p.r?"#"+p.r:"off board"} · ${tl(p.now)}</td><td style="text-align:left"><div class="bar"><i style="width:${p.up*100}%;background:var(--up)"></i><i style="flex:1"></i><i style="width:${p.dn*100}%;background:var(--dn)"></i></div></td><td class="${up?"up":"dn"}">${up?"▲ climb":"▼ drop"} ${pc(up?p.up:p.dn)}</td><td class="${up?"up":"dn"}">${fK(up?p.upPts:-p.dnPts)}</td></tr>`}).join("")+`</tbody></table>`}).join("");
+// B
+$("b").innerHTML=L.sim.map(S=>{let h=`<h3>${GN[S.a]} vs ${GN[S.b]}</h3><div class="tier ui"><span></span><b style="color:var(${GCOL[S.a]})">${GN[S.a]}</b><b style="color:var(${GCOL[S.b]})">${GN[S.b]}</b>`;
+ for(let i=0;i<=NT;i++){const cell=g=>{const m=G[g].filter(p=>p.now===i);if(!m.length)return `<div class="mut">·</div>`;const hot=m.filter(p=>p.up>=.25||p.dn>=.25),rest=m.length-hot.length;
+  return `<div class="chips">${hot.map(p=>{const up=p.up>=p.dn;return `<span class="chip" style="border-color:var(${GCOL[g]})">${p.n} <span class="${up?"up":"dn"}">${up?"▲":"▼"}${pc(up?p.up:p.dn)}</span></span>`}).join("")}${rest?`<span class="mut" style="padding:2px 0">${hot.length?"+":""}${rest} ${hot.length?"more":"steady"}</span>`:""}</div>`};
+  if(!G[S.a].some(p=>p.now===i)&&!G[S.b].some(p=>p.now===i)) continue;
+  h+=`<span class="t">${tl(i)}</span>${cell(S.a)}${cell(S.b)}`}
+ return h+`</div>`}).join("");
+// C
+{const W=Math.min(760,$("c").clientWidth),rows=L.sim.flatMap(S=>[S.a,S.b]),rh=34,mid=W/2,s=[];
+ const vals=rows.map(g=>({g,reach:G[g].reduce((a,p)=>a+(p.up>=.1?p.upPts:0),0),risk:G[g].reduce((a,p)=>a+(p.dn>=.1?p.dnPts:0),0),eUp:G[g].reduce((a,p)=>a+p.up*p.upPts,0),eDn:G[g].reduce((a,p)=>a+p.dn*p.dnPts,0)}));
+ const mx=Math.max(...vals.flatMap(v=>[v.reach,v.risk])),X=v=>v/mx*(W/2-150);
+ vals.forEach((v,k)=>{const y=k*rh+(k>1?16:0)+14;
+  s.push(`<rect x="${mid-X(v.risk)}" y="${y}" width="${X(v.risk)}" height="12" fill="var(--dn)" opacity=".22"/><rect x="${mid-X(v.eDn)}" y="${y}" width="${X(v.eDn)}" height="12" fill="var(--dn)"/>`,
+   `<rect x="${mid}" y="${y}" width="${X(v.reach)}" height="12" fill="var(--up)" opacity=".22"/><rect x="${mid}" y="${y}" width="${X(v.eUp)}" height="12" fill="var(--up)"/>`,
+   `<text x="${mid-X(v.risk)-6}" y="${y+10}" text-anchor="end">−${Math.round(v.eDn)}k exp. of ${v.risk}k</text><text x="${mid+X(v.reach)+6}" y="${y+10}">+${Math.round(v.eUp)}k exp. of ${v.reach}k</text>`,
+   `<text x="${mid}" y="${y-3}" text-anchor="middle" style="fill:var(${GCOL[v.g]});font-weight:600">${GN[v.g]}  net ${fK(v.eUp-v.eDn)}</text>`)});
+ s.push(`<line x1="${mid}" x2="${mid}" y1="4" y2="${4*rh+30}" stroke="var(--fg)"/>`);
+ $("c").innerHTML=`<svg viewBox="0 0 ${W} ${4*rh+34}" width="100%">${s.join("")}</svg>`}
+// D
+{const W=Math.min(760,$("d").clientWidth),s=[],lo=Math.min(0,...L.sim.map(S=>S.lo))-100,hi=Math.max(...L.sim.map(S=>S.hi))+100,X=v=>60+(v-lo)/(hi-lo)*(W-80);
+ L.sim.forEach((S,k)=>{const y=30+k*56,now=G[S.a].reduce((a,p)=>a+pts(p.now),0)-G[S.b].reduce((a,p)=>a+pts(p.now),0);
+  s.push(`<text x="0" y="${y-14}" style="fill:var(--fg)">${GN[S.a]} vs ${GN[S.b]}: ${GN[S.a]} ahead in ${pc(S.pA)} of runs</text>`,
+   `<rect x="${X(S.lo)}" y="${y-6}" width="${X(S.hi)-X(S.lo)}" height="12" rx="2" fill="var(${GCOL[S.a]})" opacity=".35"/>`,
+   `<line x1="${X(S.mid)}" x2="${X(S.mid)}" y1="${y-9}" y2="${y+9}" stroke="var(--fg)" stroke-width="2"/>`,
+   `<circle cx="${X(now)}" cy="${y}" r="4" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.5"/>`,
+   `<text x="${X(S.lo)}" y="${y+24}" text-anchor="middle">${fM(S.lo)}</text><text x="${X(S.hi)}" y="${y+24}" text-anchor="middle">${fM(S.hi)}</text>`)});
+ s.push(`<line x1="${X(0)}" x2="${X(0)}" y1="10" y2="140" stroke="var(--faint)" stroke-dasharray="3 3"/><text x="${X(0)}" y="150" text-anchor="middle">tied</text>`);
+ $("d").innerHTML=`<svg viewBox="0 0 ${W} 156" width="100%">${s.join("")}</svg>`}
+</script></body></html>
